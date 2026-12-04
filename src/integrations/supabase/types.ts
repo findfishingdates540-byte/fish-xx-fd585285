@@ -277,6 +277,76 @@ export type Database = {
         }
         Relationships: []
       }
+      articles: {
+        Row: {
+          author_name: string | null
+          category: string | null
+          content_html: string | null
+          content_markdown: string | null
+          external_id: string
+          faqs: Json | null
+          id: string
+          image_url: string | null
+          json_ld_schema: Json | null
+          language_code: string | null
+          meta_description: string | null
+          meta_title: string | null
+          published_at: string | null
+          read_time: string | null
+          slug: string | null
+          subtitle: string | null
+          tags: Json | null
+          title: string | null
+          updated_at: string | null
+          word_count: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string | null
+          category?: string | null
+          content_html?: string | null
+          content_markdown?: string | null
+          external_id: string
+          faqs?: Json | null
+          id?: string
+          image_url?: string | null
+          json_ld_schema?: Json | null
+          language_code?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          published_at?: string | null
+          read_time?: string | null
+          slug?: string | null
+          subtitle?: string | null
+          tags?: Json | null
+          title?: string | null
+          updated_at?: string | null
+          word_count?: number | null
+        }
+        Update: {
+          author_name?: string | null
+          category?: string | null
+          content_html?: string | null
+          content_markdown?: string | null
+          external_id?: string
+          faqs?: Json | null
+          id?: string
+          image_url?: string | null
+          json_ld_schema?: Json | null
+          language_code?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          published_at?: string | null
+          read_time?: string | null
+          slug?: string | null
+          subtitle?: string | null
+          tags?: Json | null
+          title?: string | null
+          updated_at?: string | null
+          word_count?: number | null
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
