@@ -12,14 +12,15 @@ export function useTeamFollow(teamId: string | undefined) {
     queryKey: key,
     enabled: !!teamId,
     queryFn: async () => {
-      const [{ count }, mine] = await Promise.all([
-        supabase.from("team_followers").select("*", { count: "exact", head: true }).eq("team_id", teamId!),
+      // Follower rows are private to each follower; the total lives on the team.
+      const [{ data: team }, mine] = await Promise.all([
+        supabase.from("fishing_teams").select("followers_count").eq("id", teamId!).maybeSingle(),
         user
           ? supabase.from("team_followers").select("id, notifications_muted").eq("team_id", teamId!).eq("user_id", user.id).maybeSingle()
           : Promise.resolve({ data: null } as any),
       ]);
       const row = (mine as any).data;
-      return { count: count || 0, isFollowing: !!row, muted: !!row?.notifications_muted };
+      return { count: team?.followers_count || 0, isFollowing: !!row, muted: !!row?.notifications_muted };
     },
   });
 
